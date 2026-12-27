@@ -47,7 +47,7 @@ export default function LiveDashboard() {
         </div>
         <h3 className="text-xl font-bold text-gray-900 dark:text-white tracking-tight flex items-center gap-2">
           <Server className="w-5 h-5 text-blue-500" />
-          Live System Metrics
+          {t.dashboard.title}
         </h3>
       </div>
 
@@ -61,19 +61,19 @@ export default function LiveDashboard() {
           <div className="bg-white/50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-2xl p-5 hover:bg-white/60 dark:hover:bg-white/10 transition-colors">
             <div className="flex items-center gap-3 mb-4 text-gray-700 dark:text-gray-300">
               <GitBranch className="w-5 h-5" />
-              <h4 className="font-semibold text-sm uppercase tracking-wider">GitHub</h4>
+              <h4 className="font-semibold text-sm uppercase tracking-wider">{t.dashboard.github}</h4>
             </div>
             <div className="space-y-3">
               <div className="flex justify-between items-center">
-                <span className="text-gray-500 dark:text-gray-400 text-sm">Commits (2024)</span>
+                <span className="text-gray-500 dark:text-gray-400 text-sm">{t.dashboard.commits}</span>
                 <span className="font-bold text-gray-900 dark:text-white">{metrics.github.commits.toLocaleString()}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-gray-500 dark:text-gray-400 text-sm">Repositories</span>
+                <span className="text-gray-500 dark:text-gray-400 text-sm">{t.dashboard.repos}</span>
                 <span className="font-bold text-gray-900 dark:text-white">{metrics.github.repos}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-gray-500 dark:text-gray-400 text-sm">Top Language</span>
+                <span className="text-gray-500 dark:text-gray-400 text-sm">{t.dashboard.topLanguage}</span>
                 <span className="font-bold text-blue-600 dark:text-blue-400">{metrics.github.topLanguage}</span>
               </div>
             </div>
@@ -82,10 +82,10 @@ export default function LiveDashboard() {
           <div className="bg-white/50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-2xl p-5 hover:bg-white/60 dark:hover:bg-white/10 transition-colors">
             <div className="flex items-center gap-3 mb-4 text-gray-700 dark:text-gray-300">
               <Code2 className="w-5 h-5" />
-              <h4 className="font-semibold text-sm uppercase tracking-wider">WakaTime</h4>
+              <h4 className="font-semibold text-sm uppercase tracking-wider">{t.dashboard.wakatime}</h4>
             </div>
             <div className="mb-4 flex justify-between items-end">
-              <span className="text-gray-500 dark:text-gray-400 text-sm">Hours (This Week)</span>
+              <span className="text-gray-500 dark:text-gray-400 text-sm">{t.dashboard.hoursThisWeek}</span>
               <span className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-blue-500">{metrics.wakatime.hoursThisWeek}h</span>
             </div>
             <div className="space-y-2">
@@ -106,17 +106,17 @@ export default function LiveDashboard() {
           <div className="bg-white/50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-2xl p-5 hover:bg-white/60 dark:hover:bg-white/10 transition-colors">
             <div className="flex items-center gap-3 mb-4 text-gray-700 dark:text-gray-300">
               <Activity className="w-5 h-5" />
-              <h4 className="font-semibold text-sm uppercase tracking-wider">System Status</h4>
+              <h4 className="font-semibold text-sm uppercase tracking-wider">{t.dashboard.systemStatus}</h4>
             </div>
             <div className="flex flex-col h-full justify-between pb-4">
               <div className="flex justify-between items-center bg-green-50 dark:bg-green-500/10 border border-green-200 dark:border-green-500/20 p-3 rounded-lg mb-4">
-                <span className="text-green-700 dark:text-green-400 text-sm font-medium">Database</span>
-                <span className="text-green-600 dark:text-green-300 text-xs font-bold px-2 py-1 bg-green-100 dark:bg-green-500/20 rounded-full">CONNECTED</span>
+                <span className="text-green-700 dark:text-green-400 text-sm font-medium">{t.dashboard.database}</span>
+                <span className="text-green-600 dark:text-green-300 text-xs font-bold px-2 py-1 bg-green-100 dark:bg-green-500/20 rounded-full">{t.dashboard.connected}</span>
               </div>
               <div className="flex justify-between items-center">
                 <div className="flex items-center gap-2">
                   <Eye className="w-4 h-4 text-gray-500" />
-                  <span className="text-gray-500 dark:text-gray-400 text-sm">Total Views</span>
+                  <span className="text-gray-500 dark:text-gray-400 text-sm">{t.dashboard.totalViews}</span>
                 </div>
                 <span className="font-bold text-gray-900 dark:text-white text-xl">{metrics.pageViews.toLocaleString()}</span>
               </div>
@@ -125,7 +125,7 @@ export default function LiveDashboard() {
 
         </div>
       ) : (
-        <div className="text-center text-gray-500 py-8">Failed to load metrics</div>
+        <div className="text-center text-gray-500 py-8">{t.dashboard.error}</div>
       )}
     </div>
   );

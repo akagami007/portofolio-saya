@@ -36,8 +36,8 @@ if (typeof window !== "undefined") {
 }
 
 export const metadata: Metadata = {
-  title: "Stefan | Fullstack & QA Engineer",
-  description: "Portfolio of Stefan, showcasing Fullstack Development and Quality Assurance skills.",
+  title: "Stefan Cornelius | QA Engineer & QA Analyst",
+  description: "Portfolio of Stefan Cornelius, Quality Assurance Engineer & QA Analyst with 4+ years of banking and insurance testing experience plus software development background.",
 };
 
 export default function RootLayout({
