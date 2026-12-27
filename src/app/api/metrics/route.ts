@@ -81,7 +81,7 @@ export async function GET() {
            const data = wakaData.data;
            wakatime = {
              hoursThisWeek: Math.round(data.total_seconds / 3600 * 10) / 10,
-             languages: data.languages.slice(0, 3).map((l: any) => ({
+             languages: data.languages.slice(0, 3).map((l: { name: string; percent: number }) => ({
                name: l.name,
                percent: Math.round(l.percent)
              }))

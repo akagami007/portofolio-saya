@@ -13,11 +13,16 @@ interface SocialIconProps {
   index: number;
 }
 
+type DreiTextHandle = {
+  outlineWidth?: number;
+  color?: string;
+};
+
 function SocialIcon({ position, data, index }: SocialIconProps) {
   const meshRef = useRef<THREE.Mesh>(null);
   const materialRef = useRef<THREE.MeshPhysicalMaterial>(null);
-  const symbolTextRef = useRef<any>(null);
-  const labelTextRef = useRef<any>(null);
+  const symbolTextRef = useRef<DreiTextHandle | null>(null);
+  const labelTextRef = useRef<DreiTextHandle | null>(null);
   const isHoveredRef = useRef(false);
 
   useFrame((state, delta) => {

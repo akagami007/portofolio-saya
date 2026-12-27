@@ -16,7 +16,6 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLang] = useState<Language>("en");
-  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     const savedLang = localStorage.getItem("language") as Language;
@@ -24,8 +23,6 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setLang(savedLang);
     }
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setMounted(true);
   }, []);
 
   const toggleLanguage = () => {

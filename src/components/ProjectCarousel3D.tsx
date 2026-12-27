@@ -6,6 +6,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { Text, OrbitControls, Image } from "@react-three/drei";
 import * as THREE from "three";
 import { useLanguage } from "@/context/LanguageContext";
+import type { Dictionary } from "@/locales/en";
 
 export interface Project {
   id: number;
@@ -71,6 +72,7 @@ function Carousel({ onSelect }: { onSelect: (project: Project) => void }) {
               onSelect(project);
             }}
           >
+            {/* eslint-disable-next-line jsx-a11y/alt-text */}
             <Image
               url={project.image}
               transparent
@@ -109,7 +111,7 @@ function Loader() {
   );
 }
 
-function ProjectModal({ project, onClose, t }: { project: Project; onClose: () => void; t: any }) {
+function ProjectModal({ project, onClose, t }: { project: Project; onClose: () => void; t: Dictionary }) {
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/20 dark:bg-black/60 backdrop-blur-md transition-all duration-300">
       <div

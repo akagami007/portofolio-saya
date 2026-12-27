@@ -19,8 +19,8 @@ const geistMono = Geist_Mono({
 
 // Suppress known React 19 / Third-party library hydration warnings in the console
 if (typeof window !== "undefined") {
-  const suppressWarnings = (originalFn: any) => {
-    return (...args: any[]) => {
+  const suppressWarnings = (originalFn: (...args: unknown[]) => void) => {
+    return (...args: unknown[]) => {
       const msg = args.join(" ");
       if (
         msg.includes("Can't perform a React state update") ||

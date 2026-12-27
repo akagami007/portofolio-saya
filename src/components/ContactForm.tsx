@@ -34,8 +34,22 @@ export default function ContactForm() {
 
   useEffect(() => {
     if (messages.length === 0) {
-      const timer = botRespond(t.chat.step1, 0, 1000);
-      return () => clearTimeout(timer);
+      const startTimer = setTimeout(() => {
+        setIsTyping(true);
+      }, 0);
+      const replyTimer = setTimeout(() => {
+        setMessages((prev) =>
+          prev.length === 0
+            ? [{ id: Date.now().toString(), sender: "bot", text: t.chat.step1 }]
+            : prev
+        );
+        setStep(0);
+        setIsTyping(false);
+      }, 1000);
+      return () => {
+        clearTimeout(startTimer);
+        clearTimeout(replyTimer);
+      };
     }
   }, [messages.length, t.chat.step1]);
 
